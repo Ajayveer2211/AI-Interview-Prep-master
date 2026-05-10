@@ -1,121 +1,130 @@
-AI Prep Interview
+ # AI Interview Prep
 
-📸 Profile Photo Upload with Express & React
+ A full-stack interview preparation application with AI-powered question generation, user authentication, session management, and a React frontend.
 
-This project demonstrates how to implement a profile photo upload feature using Express.js for the backend and React for the frontend. It covers user registration, login, and profile management, including the ability to upload and display profile images.
+ ## Overview
 
-🚀 Features
+ This repository contains two main parts:
 
--User Registration: Users can create an account by providing their name, email, password, and profile photo.
--User Login: Registered users can log in to access their profile.
--Profile Management: Users can view and update their profile, including uploading a new profile photo.
--Image Upload: Utilizes Multer for handling image uploads on the server.
+ - `Backend/` - Express.js server with MongoDB, JWT auth, file upload support, and Google Gemini AI integration.
+ - `Frontend/interview-prep/` - React + Vite application for candidate interactions, session creation, and AI-assisted practice.
 
+ ## Key Features
 
-🛠️ Technologies Used
+ - User registration and login with JWT authentication
+ - Profile management and image upload
+ - Interview session creation and management
+ - AI-generated interview questions
+ - AI-generated explanations for questions
+ - Real Time feedback of body posture 
+ - MongoDB data persistence
+ - Frontend built with React, Vite, and Tailwind CSS
 
--Backend: Express.js, Multer, bcryptjs, JWT
--Frontend: React, React Router DOM
--Database: MongoDB (via Mongoose)
--Authentication: JWT-based token authentication
+ ## Technologies
 
-📁 Project Structure
-/client
-  /src
-    /components
-      ProfileInfoCard.js
-      ProfileForm.js
-    App.js
-    index.js
-/server
-  /controllers
-    authController.js
-  /models
-    User.js
-  /routes
-    authRoutes.js
-  /middleware
-    upload.js
-  app.js
-  config.js
-  .env
-  package.json
-README.md
+ - Backend: Node.js, Express, MongoDB, Mongoose, JWT, Multer
+ - AI: Google Gemini via `@google/generative-ai`
+ - Frontend: React, Vite, Tailwind CSS, React Router DOM
 
-🧪 Installation & Setup
-Backend (Server)
+ ## Folder Structure
 
-1. Clone the repository:
+ - `Backend/`
+   - `controllers/` - API controllers
+   - `middleware/` - authentication and upload middleware
+   - `models/` - MongoDB data models
+   - `routes/` - API route definitions
+   - `uploads/` - uploaded images served statically
+   - `server.js` - application entrypoint
+   - `package.json`
 
-git clone https://github.com/yourusername/profile-photo-upload.git
-cd profile-photo-upload/server
+ - `Frontend/interview-prep/`
+   - `src/` - React application source
+   - `package.json`
+   - `vite.config.js`
+   - `tailwind.config.js`
 
+ ## Backend Setup
 
-2. Install dependencies:
+ 1. Open a terminal and navigate to the backend folder:
 
-npm install
+ ```bash
+ cd Backend
+ ```
 
-3. Set up environment variables:
-Create a .env file in the root of the /server directory.
-Add the following variables:
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-PORT=5000
+ 2. Install dependencies:
 
-4. Start the server:
-npm start
+ ```bash
+ npm install
+ ```
 
-5. Frontend (Client)
-Navigate to the client directory:
-cd ../client
+ 3. Create a `.env` file in `Backend/` with the following variables:
 
-6. Install dependencies:
-npm install
+ ```dotenv
+ MONGO_URI=your_mongodb_connection_string
+ JWT_SECRET=your_jwt_secret
+ GEMINI_API_KEY=your_google_gemini_api_key
+ PORT=5000
+ ```
 
-7. Start the development server:
-npm start
-The frontend will be accessible at http://localhost:3000, and the backend API at http://localhost:5000.
+ 4. Start the backend server:
 
-🔧 Usage
+ ```bash
+ npm run dev
+ ```
 
--Register a new user: Use the registration form to create a new account with a profile photo.
--Login: After registration, log in using your credentials to access your profile.
--Profile Management: View and update your profile information, including uploading a new profile photo.
+ The backend will run on `http://localhost:5000` by default.
 
-🧑‍🤝‍🧑 Contributing
+ ## Frontend Setup
 
-Contributions are welcome! To contribute:
+ 1. Open a terminal and navigate to the frontend folder:
 
-1. Fork the repository.
-2. Create a new branch (git checkout -b feature-name).
-3. Commit your changes (git commit -am 'Add new feature').
-4. Push to the branch (git push origin feature-name).
-5. Create a new Pull Request.
+ ```bash
+ cd Frontend/interview-prep
+ ```
 
+ 2. Install dependencies:
 
-📄 License
+ ```bash
+ npm install
+ ```
 
-Copyright (c) 2025 Utkarsh Sharma
+ 3. Start the frontend development server:
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+ ```bash
+ npm run dev
+ ```
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+ The frontend will typically run on `http://localhost:5173`.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+ ## API Endpoints
 
+ - `POST /api/auth/register` - register a new user
+ - `POST /api/auth/login` - login and receive JWT token
+ - `GET /api/auth/profile` - get current user profile
+ - `POST /api/auth/upload-image` - upload a profile image
 
-📺 Video Tutorial
+ - `POST /api/sessions/create` - create a new interview session
+ - `GET /api/sessions/my-sessions` - list user sessions
+ - `GET /api/sessions/:id` - get session details
+ - `DELETE /api/sessions/:id` - delete a session
 
-https://drive.google.com/file/d/1yL8tWeTLHImHxuH7e27TgtRshz2XohIs/view?usp=sharing
+ - `POST /api/ai/generate-question` - generate interview questions via AI
+ - `POST /api/ai/generate-explanation` - get AI explanation for a question
+
+ ## Notes
+
+ - The backend serves uploaded images from the `/uploads` directory.
+ - The AI endpoints require a valid `GEMINI_API_KEY`.
+ - JWT authentication is required for protected routes.
+
+ ## Contributing
+
+ Contributions are welcome. Suggested workflow:
+
+ 1. Fork the repository.
+ 2. Create a new branch: `git checkout -b feature/your-feature`
+ 3. Commit your changes.
+ 4. Push to your branch.
+ 5. Open a pull request.
+
+ # AI-Interview-Prep-master
